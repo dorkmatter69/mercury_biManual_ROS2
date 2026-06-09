@@ -239,6 +239,167 @@ gt200_count: 9/10
 drop_count: 1
 ```
 
+## 2026-06-09 Mercury B1 Handoff Context
+
+Current local repo:
+
+```text
+/Users/phantomofthebedi/Developer/codex/physical-ai-vps-sandbox
+```
+
+GitHub backup:
+
+```text
+https://github.com/dorkmatter69/mercury_biManual_ROS2
+branch: master
+initial backup commit: e51fd8d Initial Mercury implementation backup
+local bundle: /Users/phantomofthebedi/Developer/mercury-implementation.bundle
+```
+
+The repository now contains the Mercury planner/controller test harness through M6:
+
+```text
+M0 deterministic planner-test harness
+M1 trajectory validation and benchmark comparison
+M2 controller/MPC and residual policy evaluation hooks
+M3/M4 scene-aware candidate planning and RViz scene replay
+M5 pose-goal planning with simplified deterministic IK
+M6 feature-detected OMPL and MoveIt integration scaffolding
+```
+
+Important planner API endpoints:
+
+```text
+GET  /planning/mercury/backends
+GET  /planning/mercury/scenes
+POST /planning/mercury/plan-joint
+POST /planning/mercury/plan-dual-joint
+POST /planning/mercury/plan-pose
+POST /planning/mercury/plan-dual-pose
+POST /planning/mercury/plan-scene-aware
+POST /planning/mercury/validate-trajectory
+POST /planning/mercury/replay-command
+POST /planning/mercury/benchmark
+```
+
+Implemented planner backends:
+
+```text
+joint_lerp
+dual_joint_lerp
+scene_candidate_lerp
+pose_numeric_ik_v1
+dual_pose_numeric_ik_v1
+ompl_rrtconnect       # feature-detected; unavailable unless Python OMPL bindings are installed
+moveit_rrtconnect     # ROS/RViz path; unavailable outside a ROS2/MoveIt environment
+mujoco_validate
+```
+
+Important Mercury planning files:
+
+```text
+mercury/api/planning/router.py
+mercury/api/planning/schemas.py
+mercury/api/planning/planner.py
+mercury/api/planning/validators.py
+mercury/api/planning/mujoco_replay.py
+mercury/api/planning/scenes.py
+mercury/api/planning/ik.py
+mercury/api/planning/ompl_backend.py
+mercury/api/planning/moveit_backend.py
+```
+
+ROS2 / RViz / MoveIt files:
+
+```text
+mercury/sim/ros2/Dockerfile
+mercury/sim/ros2/setup_workspace.sh
+mercury/sim/ros2/run_rviz_b1.sh
+mercury/sim/ros2/run_scene_replay.sh
+mercury/sim/ros2/run_moveit_rviz.sh
+mercury/sim/ros2/run_moveit_trajectory_replay.sh
+mercury/sim/ros2/mercury_b1_moveit_config/
+```
+
+Useful verification commands:
+
+```text
+apps/api/.venv/bin/python -m unittest tests.test_mercury_planning tests.test_mercury_control tests.test_mercury_verification tests.test_mercury_ros2_replay
+apps/api/.venv/bin/python scripts/verify_mercury_stack.py --run-id m6_stack_verify --skip-mujoco
+apps/api/.venv/bin/python scripts/verify_mercury_pose_planner.py --run-id m6_pose_verify
+make verify-mercury-scene-planner
+make verify-mercury-pose-planner
+```
+
+Last known verification:
+
+```text
+44 broader Mercury tests OK
+M6 pose planner verifier accepted
+M6 stack verifier accepted with new backend list
+```
+
+MoveIt/RViz local container flow:
+
+```text
+make mercury-ros-start
+make mercury-ros-build
+make mercury-moveit-rviz
+make mercury-moveit-replay REPORT=runs/planning_mercury/<run_id>/pose_plan_report.json
+```
+
+GCP cleanup status:
+
+```text
+project: project-da693f7a-9b8c-40dd-a1d
+archive bucket: gs://dm-dev-physical-ai-artifacts
+archive object: gs://dm-dev-physical-ai-artifacts/cleanup/mercury-gcp-cleanup-20260608.tar.gz
+archive size: 2.64 GiB
+```
+
+The GCS cleanup archive contains:
+
+```text
+runs/
+recordings/
+artifacts/docker/
+mercury-implementation.bundle
+cleanup manifest
+```
+
+Deleted GCP instances/disks after archive verification:
+
+```text
+aic-gpu-spot
+aic-gpu-builder
+dm-dev-gazebo-20260608154648-ecb644
+dm-dev-gazebo-20260608175508-874d6d
+dm-dev-isaac-20260608113249-l4
+aic-sim-runner
+dm-dev-gazebo-20260608133932-bf3f95
+aic-gpu-fallback
+aic-sim-stack-gpu
+```
+
+Final GCP verification from 2026-06-09:
+
+```text
+compute instances: none listed
+persistent disks: none listed
+cleanup archive in GCS: verified
+```
+
+Current architectural rule:
+
+```text
+planner proposes
+validator filters
+MuJoCo replays/scores
+RViz visualizes
+MPC/residual policy evaluates tracking/control
+real Mercury hardware remains untouched unless explicitly wired through the existing safety gate
+```
+
 Prior handoff docs also mention a stronger capped candidate:
 
 ```text
