@@ -1,0 +1,134 @@
+<mujoco model="mercury_b1_simplified">
+  <compiler angle="radian" autolimits="true"/>
+
+  <option timestep="0.005" gravity="0 0 -9.81" integrator="RK4"/>
+
+  <default>
+    <joint armature="0.02" damping="2.0" limited="true"/>
+    <geom contype="1" conaffinity="1" friction="0.8 0.02 0.01" rgba="0.62 0.66 0.70 1"/>
+    <motor ctrllimited="true"/>
+    <position kp="120"/>
+  </default>
+
+  <asset>
+    <material name="base_mat" rgba="0.15 0.18 0.22 1"/>
+    <material name="left_mat" rgba="0.06 0.42 0.72 1"/>
+    <material name="right_mat" rgba="0.78 0.24 0.16 1"/>
+    <material name="table_mat" rgba="0.30 0.31 0.32 1"/>
+    <material name="object_mat" rgba="0.92 0.68 0.18 1"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" pos="0 -2 3" dir="0 1 -1" diffuse="0.8 0.8 0.8"/>
+    <camera name="overview" pos="1.4 -1.8 1.2" xyaxes="0.80 0.60 0.00 -0.32 0.43 0.84"/>
+
+    <geom name="floor" type="plane" size="2.0 2.0 0.02" rgba="0.16 0.17 0.18 1"/>
+    <body name="table" pos="0.35 0 0.18">
+      <geom name="table_top" type="box" size="0.55 0.42 0.025" material="table_mat"/>
+      <geom name="fixture" type="box" pos="0.08 0 0.045" size="0.10 0.12 0.02" rgba="0.12 0.15 0.18 1"/>
+    </body>
+
+    <body name="demo_object" pos="0.36 0.02 0.245">
+      <freejoint name="object_free"/>
+      <geom name="demo_box" type="box" size="0.035 0.035 0.035" mass="0.42" material="object_mat"/>
+    </body>
+
+    <body name="mercury_base" pos="0 0 0.05">
+      <geom name="base" type="box" size="0.10 0.09625 0.05" material="base_mat"/>
+      <body name="torso" pos="0 0 0.24">
+        <joint name="body" type="hinge" axis="0 0 1" range="-0.7 0.7"/>
+        <geom name="torso_geom" type="box" size="0.10 0.095 0.22" material="base_mat"/>
+        <body name="head" pos="0.02 0 0.25">
+          <joint name="head" type="hinge" axis="0 0 1" range="-1.0 1.0"/>
+          <geom name="head_geom" type="box" size="0.06 0.075 0.045" rgba="0.20 0.23 0.27 1"/>
+          <body name="eye" pos="0.035 0 0.015">
+            <joint name="eye" type="hinge" axis="0 1 0" range="-0.8 0.4"/>
+            <geom name="camera_bar" type="box" size="0.018 0.055 0.012" rgba="0.02 0.03 0.04 1"/>
+          </body>
+        </body>
+
+        <body name="left_shoulder" pos="0 0.105 0.12">
+          <joint name="joint1_L" type="hinge" axis="0 0 1" range="-3.1067 3.1067"/>
+          <geom name="left_link1" type="capsule" fromto="0 0 0 0.06 0.02 0.02" size="0.025" material="left_mat"/>
+          <body name="left_link2" pos="0.06 0.02 0.02">
+            <joint name="joint2_L" type="hinge" axis="0 1 0" range="-1.2915 2.2689"/>
+            <geom name="left_link2_geom" type="capsule" fromto="0 0 0 0.105 0 0.015" size="0.022" material="left_mat"/>
+            <body name="left_link3" pos="0.105 0 0.015">
+              <joint name="joint3_L" type="hinge" axis="1 0 0" range="-3.1067 3.1067"/>
+              <geom name="left_link3_geom" type="capsule" fromto="0 0 0 0.085 0 -0.015" size="0.020" material="left_mat"/>
+              <body name="left_link4" pos="0.085 0 -0.015">
+                <joint name="joint4_L" type="hinge" axis="0 1 0" range="-3.1416 0.1745"/>
+                <geom name="left_link4_geom" type="capsule" fromto="0 0 0 0.095 0 0" size="0.018" material="left_mat"/>
+                <body name="left_link5" pos="0.095 0 0">
+                  <joint name="joint5_L" type="hinge" axis="1 0 0" range="-3.1067 3.1067"/>
+                  <geom name="left_link5_geom" type="capsule" fromto="0 0 0 0.065 0 0" size="0.016" material="left_mat"/>
+                  <body name="left_link6" pos="0.065 0 0">
+                    <joint name="joint6_L" type="hinge" axis="0 1 0" range="-0.3491 4.7647"/>
+                    <geom name="left_link6_geom" type="capsule" fromto="0 0 0 0.050 0 0" size="0.014" material="left_mat"/>
+                    <body name="left_tool" pos="0.050 0 0">
+                      <joint name="joint7_L" type="hinge" axis="1 0 0" range="-3.1416 3.1416"/>
+                      <geom name="left_gripper" type="box" pos="0.025 0 0" size="0.025 0.014 0.014" material="left_mat"/>
+                      <site name="left_tcp" pos="0.055 0 0" size="0.008" rgba="0 1 0 1"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+
+        <body name="right_shoulder" pos="0 -0.105 0.12">
+          <joint name="joint1_R" type="hinge" axis="0 0 1" range="-3.1067 3.1067"/>
+          <geom name="right_link1" type="capsule" fromto="0 0 0 0.06 -0.02 0.02" size="0.025" material="right_mat"/>
+          <body name="right_link2" pos="0.06 -0.02 0.02">
+            <joint name="joint2_R" type="hinge" axis="0 1 0" range="-1.2915 2.2689"/>
+            <geom name="right_link2_geom" type="capsule" fromto="0 0 0 0.105 0 0.015" size="0.022" material="right_mat"/>
+            <body name="right_link3" pos="0.105 0 0.015">
+              <joint name="joint3_R" type="hinge" axis="1 0 0" range="-3.1067 3.1067"/>
+              <geom name="right_link3_geom" type="capsule" fromto="0 0 0 0.085 0 -0.015" size="0.020" material="right_mat"/>
+              <body name="right_link4" pos="0.085 0 -0.015">
+                <joint name="joint4_R" type="hinge" axis="0 1 0" range="-3.1416 0.1745"/>
+                <geom name="right_link4_geom" type="capsule" fromto="0 0 0 0.095 0 0" size="0.018" material="right_mat"/>
+                <body name="right_link5" pos="0.095 0 0">
+                  <joint name="joint5_R" type="hinge" axis="1 0 0" range="-3.1067 3.1067"/>
+                  <geom name="right_link5_geom" type="capsule" fromto="0 0 0 0.065 0 0" size="0.016" material="right_mat"/>
+                  <body name="right_link6" pos="0.065 0 0">
+                    <joint name="joint6_R" type="hinge" axis="0 1 0" range="-0.3491 4.7647"/>
+                    <geom name="right_link6_geom" type="capsule" fromto="0 0 0 0.050 0 0" size="0.014" material="right_mat"/>
+                    <body name="right_tool" pos="0.050 0 0">
+                      <joint name="joint7_R" type="hinge" axis="1 0 0" range="-3.1416 3.1416"/>
+                      <geom name="right_gripper" type="box" pos="0.025 0 0" size="0.025 0.014 0.014" material="right_mat"/>
+                      <site name="right_tcp" pos="0.055 0 0" size="0.008" rgba="0 1 0 1"/>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="act_body" joint="body" ctrlrange="-0.7 0.7"/>
+    <position name="act_head" joint="head" ctrlrange="-1.0 1.0"/>
+    <position name="act_eye" joint="eye" ctrlrange="-0.8 0.4"/>
+
+    <position name="act_joint1_L" joint="joint1_L" ctrlrange="-3.1067 3.1067"/>
+    <position name="act_joint2_L" joint="joint2_L" ctrlrange="-1.2915 2.2689"/>
+    <position name="act_joint3_L" joint="joint3_L" ctrlrange="-3.1067 3.1067"/>
+    <position name="act_joint4_L" joint="joint4_L" ctrlrange="-3.1416 0.1745"/>
+    <position name="act_joint5_L" joint="joint5_L" ctrlrange="-3.1067 3.1067"/>
+    <position name="act_joint6_L" joint="joint6_L" ctrlrange="-0.3491 4.7647"/>
+    <position name="act_joint7_L" joint="joint7_L" ctrlrange="-3.1416 3.1416"/>
+
+    <position name="act_joint1_R" joint="joint1_R" ctrlrange="-3.1067 3.1067"/>
+    <position name="act_joint2_R" joint="joint2_R" ctrlrange="-1.2915 2.2689"/>
+    <position name="act_joint3_R" joint="joint3_R" ctrlrange="-3.1067 3.1067"/>
+    <position name="act_joint4_R" joint="joint4_R" ctrlrange="-3.1416 0.1745"/>
+    <position name="act_joint5_R" joint="joint5_R" ctrlrange="-3.1067 3.1067"/>
+    <position name="act_joint6_R" joint="joint6_R" ctrlrange="-0.3491 4.7647"/>
+    <position name="act_joint7_R" joint="joint7_R" ctrlrange="-3.1416 3.1416"/>
+  </actuator>
+</mujoco>

@@ -1,0 +1,6 @@
+mode: artifact_only
+seed: 7
+artifact_root: /Users/phantomofthebedi/Developer/aic-artifacts
+validation_folder: final_validation_steady_push_frozen_validenv_20260513_023535
+source_repo: /Users/phantomofthebedi/Developer/aic-embodied-insertion
+workbench: /Users/phantomofthebedi/Developer/intrinsic_challenge/src/aic

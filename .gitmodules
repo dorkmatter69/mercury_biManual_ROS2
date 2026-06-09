@@ -1,0 +1,4 @@
+[submodule "mercury/vendor/mercury_ros2"]
+	path = mercury/vendor/mercury_ros2
+	url = https://github.com/elephantrobotics/mercury_ros2.git
+	branch = humble

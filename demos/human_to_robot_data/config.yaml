@@ -1,0 +1,4 @@
+mode: smoke
+seed: 7
+dataset_fields: [states, actions, images, traj_lengths]
+adapters: [HumanEgo, MANUS, MediaPipe, HaMeR, WiLoR]

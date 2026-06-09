@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="mercury_b1">
+  <group name="left_arm">
+    <chain base_link="link_body" tip_link="link7_L"/>
+  </group>
+  <group name="right_arm">
+    <chain base_link="link_body" tip_link="link7_R"/>
+  </group>
+  <group name="dual_arms">
+    <group name="left_arm"/>
+    <group name="right_arm"/>
+  </group>
+
+  <disable_collisions link1="base" link2="link_body" reason="Adjacent"/>
+  <disable_collisions link1="link_body" link2="link1_L" reason="Adjacent"/>
+  <disable_collisions link1="link1_L" link2="link2_L" reason="Adjacent"/>
+  <disable_collisions link1="link2_L" link2="link3_L" reason="Adjacent"/>
+  <disable_collisions link1="link3_L" link2="link4_L" reason="Adjacent"/>
+  <disable_collisions link1="link4_L" link2="link5_L" reason="Adjacent"/>
+  <disable_collisions link1="link5_L" link2="link6_L" reason="Adjacent"/>
+  <disable_collisions link1="link6_L" link2="link7_L" reason="Adjacent"/>
+  <disable_collisions link1="link_body" link2="link1_R" reason="Adjacent"/>
+  <disable_collisions link1="link1_R" link2="link2_R" reason="Adjacent"/>
+  <disable_collisions link1="link2_R" link2="link3_R" reason="Adjacent"/>
+  <disable_collisions link1="link3_R" link2="link4_R" reason="Adjacent"/>
+  <disable_collisions link1="link4_R" link2="link5_R" reason="Adjacent"/>
+  <disable_collisions link1="link5_R" link2="link6_R" reason="Adjacent"/>
+  <disable_collisions link1="link6_R" link2="link7_R" reason="Adjacent"/>
+</robot>

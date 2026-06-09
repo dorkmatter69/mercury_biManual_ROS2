@@ -1,0 +1,22 @@
+demo:
+  id: sim_gazebo_mercury
+  mode: smoke
+sim:
+  backend: gazebo_docker_novnc
+  viewer_url: http://localhost:6080/vnc.html?autoconnect=true
+  world: sim/gazebo/worlds/mercury_pick_place.sdf
+episode:
+  max_duration_sec: 30
+  frame: base_link
+  required_topics:
+    - /camera/color/image_raw
+    - /camera/color/camera_info
+    - /camera/depth/image_raw
+    - /tf
+    - /tf_static
+    - /joint_states
+    - /mercury/tcp_pose
+    - /mercury/gripper_state
+    - /world/objects
+    - /teleop/commands
+    - /episode/events

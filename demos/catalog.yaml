@@ -1,0 +1,266 @@
+demos:
+  - id: sim_gazebo_mercury
+    title: Gazebo Mercury TeleOp Episode Lab
+    section: Industrial Physical AI
+    stage: executable
+    gpu_required: false
+    default_mode: smoke
+    source_repo: https://gazebosim.org/
+    summary: Dockerized Gazebo/noVNC Mercury pick-place scene with object selection, Cartesian goals, keyboard teleop, episode recording, and Rerun replay.
+    inputs:
+      - Mercury pick-place world
+      - graspable object catalog
+      - Cartesian goal
+      - keyboard teleop commands
+    outputs:
+      - episode_manifest.json
+      - metadata.json
+      - commands.jsonl
+      - events.jsonl
+      - recording.mcap
+      - recording.rrd
+      - metrics.json
+    metrics:
+      - duration_sec
+      - command_count
+      - grasp_event_count
+      - success
+    command: make sim-start
+
+  - id: mercury_browser_emulator
+    title: Mercury B1 Browser Emulator
+    section: Industrial Physical AI
+    stage: executable
+    gpu_required: false
+    default_mode: smoke
+    source_repo: https://github.com/elephantrobotics/mercury_ros2
+    summary: Browser-side Mercury B1 digital twin using official URDF/DAE assets, mock TwinCAT-style PLC state, perception freshness, safety gating, and scripted dual-arm motion.
+    inputs:
+      - Mercury B1 URDF
+      - Mercury B1 DAE meshes
+      - TwinCAT-style PLC signal map
+      - deterministic perception frame
+    outputs:
+      - robot_asset_manifest.json
+      - joint_cycle.json
+      - planned_trajectories.json
+      - plc_signal_trace.json
+      - perception_frame.json
+      - safety_decision.json
+      - execution_outcome.json
+      - report.md
+    metrics:
+      - mesh_count
+      - joint_count
+      - planner_count
+      - plc_steps
+      - payload_ok
+      - safety_accepted
+    command: make run DEMO=mercury_browser_emulator MODE=smoke
+
+  - id: mercury_mujoco_local
+    title: Mercury B1 Local MuJoCo Smoke Test
+    section: Industrial Physical AI
+    stage: executable
+    gpu_required: false
+    default_mode: smoke
+    source_repo: https://mujoco.org/
+    summary: Headless local MuJoCo rollout for a simplified Mercury B1 dual-arm MJCF model, used to validate planner/controller trajectories before browser or hardware execution.
+    inputs:
+      - Simplified Mercury B1 MJCF
+      - Deterministic dual-arm joint waypoints
+      - MuJoCo Python runtime
+    outputs:
+      - mujoco_rollout.json
+      - mujoco_waypoints.json
+      - recording.rrd
+      - metrics.json
+      - logs.txt
+      - report.md
+    metrics:
+      - controlled_joint_count
+      - sample_count
+      - max_abs_joint_error_rad
+      - left_tcp_final_xyz_m
+      - right_tcp_final_xyz_m
+    command: make run DEMO=mercury_mujoco_local MODE=smoke
+
+  - id: mercury_control_eval
+    title: Mercury B1 Policy Evaluation
+    section: Industrial Physical AI
+    stage: executable
+    gpu_required: false
+    default_mode: artifact_only
+    source_repo: mercury/api/control
+    summary: Closed-loop MuJoCo evaluation comparing Mercury MPC/residual policy backends with shared rollout artifacts, scores, and Rerun replay.
+    inputs:
+      - Planned Mercury dual-arm trajectory
+      - MPC/residual policy backend
+      - scripted contact events
+      - MuJoCo Python runtime
+    outputs:
+      - evaluation_response.json
+      - episode.json
+      - rewards.json
+      - evaluation_report.json
+      - recording.rrd
+      - metrics.json
+      - logs.txt
+      - report.md
+    metrics:
+      - best_policy
+      - policy_count
+      - total_score
+      - max_abs_joint_error_rad
+      - safety_modes
+    command: make run DEMO=mercury_control_eval MODE=artifact_only
+
+  - id: aic_cable_insertion_baseline
+    title: AIC Cable Insertion Baseline
+    section: Industrial Physical AI
+    stage: executable
+    gpu_required: false
+    default_mode: artifact_only
+    source_repo: /Users/phantomofthebedi/Developer/aic-embodied-insertion
+    workbench: /Users/phantomofthebedi/Developer/intrinsic_challenge/src/aic
+    artifact_root: /Users/phantomofthebedi/Developer/aic-artifacts
+    summary: Existing steady-push AIC insertion controller, validation metrics, and replay artifacts.
+    inputs:
+      - AIC scoring.yaml
+      - summary.json
+      - MCAP rollout metadata
+    outputs:
+      - metrics.json
+      - score_matrix.csv
+      - recording_url.txt
+      - report.md
+    metrics:
+      - mean_total
+      - median_total
+      - min_total
+      - max_total
+      - gt200_count
+      - drop_count
+    command: make run DEMO=aic_cable_insertion_baseline MODE=artifact_only
+
+  - id: vision_goal_provider
+    title: Official-Safe VisionGoalProvider
+    section: Industrial Physical AI
+    stage: scaffold
+    gpu_required: false
+    default_mode: smoke
+    summary: Camera-based GoalState estimation to replace debug TF geometry in the AIC controller.
+    inputs:
+      - center_image
+      - camera_info
+      - optional depth
+    outputs:
+      - goal_state.json
+      - vision_vs_debug_metrics.json
+    metrics:
+      - port_position_error
+      - lateral_error
+      - orientation_error
+      - confidence
+    command: make run DEMO=vision_goal_provider MODE=smoke
+
+  - id: iphone_gaussian_scene
+    title: iPhone to Gaussian Scene
+    section: Spatial AI / Reconstruction
+    stage: scaffold
+    gpu_required: false
+    default_mode: artifact_only
+    summary: Convert iPhone scans, RGB-D, or video captures into simulation-ready mesh, point cloud, USD, or Gaussian artifacts.
+    inputs:
+      - iPhone scan
+      - RGB-D frames
+      - mesh or point cloud
+    outputs:
+      - scene.ply
+      - scene.usd
+      - supersplat_link.txt
+    metrics:
+      - frame_count
+      - camera_count
+      - point_count
+      - artifact_bytes
+    command: make run DEMO=iphone_gaussian_scene MODE=artifact_only
+
+  - id: dynamic_gaussian_replay
+    title: Dynamic Gaussian Manipulation Replay
+    section: Spatial AI / Reconstruction
+    stage: scaffold
+    gpu_required: true
+    default_mode: artifact_only
+    summary: 4DGT and PPISP-style dynamic reconstruction for hand-object and cable-insertion replay.
+    inputs:
+      - video frames
+      - camera poses
+      - optional Aria or synthetic sequence
+    outputs:
+      - preview.mp4
+      - reconstruction_metrics.json
+    metrics:
+      - frame_count
+      - reconstruction_mode
+      - runtime_sec
+    command: make run DEMO=dynamic_gaussian_replay MODE=artifact_only
+
+  - id: human_to_robot_data
+    title: Human Manipulation to Robot Data
+    section: Dexterity & Assembly
+    stage: scaffold
+    gpu_required: false
+    default_mode: smoke
+    summary: HumanEgo/MANUS-inspired hand-object tracking converted into teleop-style robot datasets.
+    inputs:
+      - egocentric video
+      - hand/object tracks
+    outputs:
+      - dataset.npz
+      - trajectory_preview.json
+    metrics:
+      - episode_count
+      - action_count
+      - grasp_events
+    command: make run DEMO=human_to_robot_data MODE=smoke
+
+  - id: contact_augmented_aic
+    title: Contact-Augmented AIC Policy
+    section: Dexterity & Assembly
+    stage: scaffold
+    gpu_required: false
+    default_mode: smoke
+    summary: Compare AIC behavior cloning with and without force/contact features.
+    inputs:
+      - AIC teleop dataset
+      - force/torque traces
+      - simulator contacts
+    outputs:
+      - comparison_metrics.json
+      - rollout_links.json
+    metrics:
+      - success_rate_delta
+      - peak_force_delta
+      - random_spawn_gap
+    command: make run DEMO=contact_augmented_aic MODE=smoke
+
+  - id: dppo_finetuning
+    title: DPPO Fine-Tuning Track
+    section: Dexterity & Assembly
+    stage: scaffold
+    gpu_required: true
+    default_mode: artifact_only
+    summary: Fine-tune a BC or diffusion-policy checkpoint on randomized AIC-style insertion tasks.
+    inputs:
+      - BC checkpoint
+      - environment wrapper
+      - reward config
+    outputs:
+      - checkpoint.pt
+      - before_after_metrics.json
+    metrics:
+      - bc_success_rate
+      - dppo_success_rate
+      - improvement
+    command: make run DEMO=dppo_finetuning MODE=artifact_only

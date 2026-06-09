@@ -1,0 +1,15 @@
+joint_limits:
+  joint1_L: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint2_L: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint3_L: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint4_L: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint5_L: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint6_L: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint7_L: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint1_R: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint2_R: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint3_R: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint4_R: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint5_R: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint6_R: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}
+  joint7_R: {has_velocity_limits: true, max_velocity: 1.57, has_acceleration_limits: true, max_acceleration: 6.28}

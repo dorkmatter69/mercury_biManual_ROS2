@@ -1,0 +1,28 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local Python and Node dependencies
+apps/api/.venv/
+apps/frontend/node_modules/
+apps/frontend/dist/
+
+# Local environment and secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Runtime/build artifacts
+artifacts/docker/*.tar
+runs/
+recordings/
+experiments/
+repos/
+
+# Generated logs and caches
+*.log
+logs/
+tmp/

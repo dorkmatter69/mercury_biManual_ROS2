@@ -1,0 +1,14 @@
+mode: smoke
+seed: 7
+provider_modes: [debug_tf, vision, hybrid]
+goal_state_fields:
+  - port_position
+  - plug_position
+  - tcp_position
+  - pre_insert_pose
+  - seated_pose
+  - insertion_axis
+  - orientation_error
+  - distance_to_port
+  - lateral_error
+  - confidence

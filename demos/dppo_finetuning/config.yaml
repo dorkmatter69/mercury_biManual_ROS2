@@ -1,0 +1,5 @@
+mode: artifact_only
+seed: 7
+gpu_required: true
+start_variant: state_only
+later_variant: pixel_conditioned

@@ -1,0 +1,6 @@
+mode: smoke
+seed: 7
+baselines:
+  - rgb_joints_bc
+  - rgb_joints_force_contact_bc
+  - rgb_joints_object_pose_contact_bc

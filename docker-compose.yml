@@ -1,0 +1,77 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file: ${ENV_FILE:-.env.example}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./assets:/app/assets
+      - ./recordings:/app/recordings
+      - ./experiments:/app/experiments
+      - ./demos:/app/demos
+      - ./runs:/app/runs
+      - ./scripts:/app/scripts
+    depends_on:
+      - postgres
+
+  frontend:
+    build: ./apps/frontend
+    env_file: ${ENV_FILE:-.env.example}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+  sim-worker:
+    build: ./workers/sim_worker
+    env_file: ${ENV_FILE:-.env.example}
+    volumes:
+      - ./assets:/app/assets
+      - ./recordings:/app/recordings
+      - ./experiments:/app/experiments
+      - ./repos:/app/repos
+    command: ["python", "worker.py"]
+
+  train-worker:
+    build: ./workers/train_worker
+    env_file: ${ENV_FILE:-.env.example}
+    volumes:
+      - ./recordings:/app/recordings
+      - ./experiments:/app/experiments
+      - ./repos:/app/repos
+    command: ["python", "worker.py"]
+
+  gazebo-teleop:
+    build:
+      context: .
+      dockerfile: mercury/sim/ros2/Dockerfile
+    image: mercury-ros2-desktop:humble
+    platform: linux/amd64
+    shm_size: "1gb"
+    environment:
+      - VNC_PASSWORD=ubuntu
+      - RESOLUTION=1280x800
+    ports:
+      - "6080:80"
+    volumes:
+      - ./sim/gazebo:/workspace/gazebo
+      - ./mercury/sim/mujoco:/workspace/mercury_mujoco:ro
+      - ./mercury/assets/robots:/workspace/robots:ro
+      - ./mercury/vendor/mercury_ros2:/workspace/mercury_ros2:ro
+      - ./mercury/sim/ros2:/workspace/mercury_sim_ros2:ro
+      - ./runs:/workspace/runs
+    profiles:
+      - sim
+
+  postgres:
+    image: postgres:16
+    env_file: ${ENV_FILE:-.env.example}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  pgdata:

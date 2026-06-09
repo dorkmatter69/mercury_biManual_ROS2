@@ -1,0 +1,5 @@
+mode: artifact_only
+seed: 7
+accepted_inputs: [usdz, glb, obj, ply, mp4, zip]
+viewers: [rerun, supersplat]
+primary_training_path: gsplat

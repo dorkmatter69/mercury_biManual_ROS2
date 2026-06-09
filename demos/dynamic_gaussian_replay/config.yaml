@@ -1,0 +1,5 @@
+mode: artifact_only
+seed: 7
+gpu_required: true
+tools: [4DGT, PPISP]
+fallback: artifact_only
